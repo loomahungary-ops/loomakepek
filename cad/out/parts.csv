@@ -1,0 +1,31 @@
+id,nev,db,anyag,szin,nyomtatasi_meret_mm,terfogat_cm3,becsult_tomeg_g_15pct,megjegyzes
+P01,Hajótest – orr-fél,1,PLA,orange,153 x 126 x 41,511.2,285,"3 fal, 15% gyroid; 2 db Ø3 csap a fél-illesztéshez"
+P02,Hajótest – tat-fél,1,PLA,orange,172 x 155 x 41,732.5,409,"3 fal, 15% gyroid"
+P03,Tatkabin,1,PLA,cream,82 x 53 x 26,95.2,53,
+P04,Árbockosár (megfigyelő),1,PLA,cream,53 x 44 x 43,57.1,32,kupola-csíkok piros/sárga festés
+P05a,Zászló – fekete alap,1,PLA (AMS),black,41 x 20 x 5,1.2,1,"AMS: a P05a–d együtt, egy objektum több részeként"
+P05b,Zászló – fehér koponya,1,PLA (AMS),white,31 x 25 x 0,0.1,0,
+P05c,Zászló – sárga kalap,1,PLA (AMS),yellow,28 x 9 x 0,0.0,0,
+P05d,Zászló – piros kalapszalag,1,PLA (AMS),red,14 x 2 x 0,0.0,0,
+P06,Árboc-nyereg,1,PETG,wood_dark,26 x 18 x 19,6.5,4,"a vitorla mögött, nem látszik"
+P07,Árboc–rúd kereszt (alap),1,PETG,wood_dark,32 x 28 x 29,19.1,11,teherviselő
+P08,Árboc–rúd kereszt (kötél-X sapka),1,PLA,gold,26 x 18 x 12,3.3,2,
+P09,Rúdvég-blokk bal,1,PETG,wood_dark,18 x 37 x 31,17.6,10,teherviselő
+P10,Rúdvég-blokk jobb,1,PETG,wood_dark,18 x 37 x 31,17.6,10,teherviselő
+P11,Nagyvitorla (domború),1,PLA (fehér),sail,150 x 122 x 18,171.5,96,"hátlappal a tálcán, 0,12 mm réteg; Jolly Roger festve sablonnal"
+P12,Oroszlán – nyak/távtartó,1,PLA,mane,48 x 48 x 40,72.1,40,
+P13,Oroszlán – hátsó sörény,1,PLA (narancs),mane,132 x 132 x 7,71.2,40,
+P14,Oroszlán – első sörény,1,PLA (narancs),orange,106 x 106 x 7,52.3,29,
+P15,Oroszlán – arc,1,PLA (sárga),yellow,67 x 67 x 32,53.9,30,"0,12 mm réteg; fa-támasz csak ha a szeletelő jelez"
+P16,"Fülbevaló-vitorla (bal, elővitorla)",1,PLA (fehér),sail,109 x 108 x 18,44.8,25,ELŐLAPPAL LEFELÉ a texturált PEI lapon
+P17,"Fülbevaló-térkép (jobb, Nami térképe)",1,PLA (bézs),parchment,72 x 118 x 18,35.0,20,ELŐLAPPAL LEFELÉ a texturált PEI lapon
+P18,Elővitorla-rúd,1,PLA,wood,116 x 10 x 9,9.1,5,
+P19,Térkép-tekercs felső,1,PLA,parchment,73 x 12 x 11,8.2,5,
+P20,Térkép-tekercs alsó,1,PLA,parchment,73 x 12 x 11,8.2,5,
+P21,Hullámsáv bal,1,PLA,sea_light,170 x 84 x 14,105.8,59,habfodrok fehérre festve
+P22,Hullámsáv közép,1,PLA,sea_light,165 x 77 x 14,94.3,53,
+P23,Hullámsáv jobb,1,PLA,sea_light,165 x 84 x 14,99.2,55,
+P24,Gyűrűtartó kúp,3,PLA,cream,30 x 30 x 53,10.4,6,alján Ø24 filc-fészek
+P25,Karkötő-tálca,1,PLA,wood,102 x 48 x 14,18.8,10,belül velúr/flock bélés
+P26,Kincsesláda – test,1,PLA,wood,62 x 40 x 34,25.6,14,
+P27,Kincsesláda – fedél (nyitva rögzítve),1,PLA,wood,62 x 40 x 20,36.0,20,lapos oldalával lefelé

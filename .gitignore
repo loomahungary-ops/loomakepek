@@ -1,0 +1,4 @@
+__pycache__/
+cad/out/step/
+cad/out/assembly.step
+cad/out/assembly.glb
