@@ -181,3 +181,21 @@ python build.py        # STL + STEP + ütközés- és kontúrvizsgálat (~7 perc
 python templates.py    # vitorla-stencil
 ```
 Minden méret: [`params.py`](params.py). A hátlap csavarfuratait a program automatikusan az alkatrészek előfurataiból számolja, így ha bármit áthelyezel, a furatok is követik.
+
+## Egyszínű nyomtatás – kész tálcák (PLA Matte + külön PETG tálca)
+
+A `merry/out/talcak/` mappában 6 előre elrendezett 3MF van (P1S, 256×256). Nyisd meg mindegyiket a Bambu Studióban, válaszd ki a nyomtatót, a filamentet és a lapot, és nyomd meg a Slice gombot:
+
+| Tálca | Fájl | Anyag | Réteg | Megjegyzés |
+|---|---|---|---|---|
+| 1 | `1_hatlap_bal.3mf` | PLA Matte | 0,2 mm | texturált PEI, előlappal lefelé; **Ironing: top surface** (ez lesz a ragasztós hátoldal) |
+| 2 | `2_hatlap_jobb.3mf` | PLA Matte | 0,2 mm | mint fent |
+| 3 | `3_hajotest_hullamok.3mf` | PLA Matte | 0,2 mm | 3 fal, 15% gyroid |
+| 4 | `4_polcok_lada_kupok.3mf` | PLA Matte | 0,2 mm | polcok: 4 fal |
+| 5 | `5_finom_012mm.3mf` | PLA Matte | 0,12 mm | vitorla, fülbevaló-panelek, kos, zászló; fa-támasz (tree support) csak ahol kell |
+| 6 | `6_PETG_teherviselok.3mf` | **PETG** | 0,2 mm | csak a 4 kötőelem (M05, M06, M08, M09): 4 fal, 40% kitöltés; sima PEI-n ragasztóstifttel |
+
+### Csempére ragasztás
+- A hátlapfelek hátoldalán 5-5 darab 44×44 mm-es sík ragasztópárna van (összesen kb. 190 cm²), egy síkban a bordákkal.
+- Szalag: **3M VHB** (4941/5952) vagy **Tesa Powerbond**. A csempét zsírtalanítsd izopropil-alkohollal, a szalag ne kerüljön fuga fölé. Ragasztás után 30 másodpercig nyomd a falhoz, és 24 óráig ne terheld.
+- A tartó tömege kb. 1,1 kg, ékszerekkel kb. 1,5 kg.
