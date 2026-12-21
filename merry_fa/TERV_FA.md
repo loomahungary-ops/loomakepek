@@ -3,12 +3,12 @@
 ![ferdén](renders/angle.png)
 
 **Felépítés:** 400×300 mm-es festett rétegelt lemez, rajta 3D nyomtatott elemek. Fából csak a falap készül.
-- **Festett részek:** PLA Matte.
+- **Festett részek:** PLA Matte fehér (fehér alapon élénkek maradnak a színek).
 - **Kampók és illesztőhüvelyek:** fekete PETG Matte, festés nélkül.
 
 **3D látványterv:** `latvanyterv_3d.html` (böngészőben forgatható).
 
-**Összeszerelés:** az alkatrészek apró **illesztőhüvelyekre** ülnek, így mindegyik csak egyféleképpen kerülhet a helyére. Hátulról mindössze **20 csavar** kell.
+**Összeszerelés:** az alkatrészek apró **illesztőhüvelyekre** ülnek, így mindegyik csak egyféleképpen kerülhet a helyére. Hátulról mindössze **19 csavar** kell.
 
 ## Elrendezés (mm, a falap bal alsó sarkától)
 
@@ -22,20 +22,27 @@
 | Polc | x 15–385, teteje y 44, 60 mm mély, 2 félből, 4 konzollal |
 | A polcon | láda · 3 gyűrűkúp · tálca |
 
-## Nyomtatás: 4 tálca (`out/talcak/`)
+## Nyomtatás: 4 tálca
+
+**Egy fájlban az összes tálca:** `out/Going_Merry_osszes_talca.3mf`. Megnyitás után a Bambu Studióban:
+1. Válaszd ki a nyomtatót (P1S).
+2. Állítsd be a filamenteket: az **1. filament PLA Matte fehér**, a **2. filament PETG Matte fekete**.
+3. Nyomd meg a „Slice all” gombot.
+
+A rétegmagasság, a fal- és a kitöltés-beállítás már az objektumokon van. Ezt a fájlt nem tudtam Bambu Studióban kipróbálni. Ha nem nyílik meg rendesen, használd a 4 különálló fájlt az `out/talcak/` mappából:
 
 | Tálca | Fájl | Anyag / réteg |
 |---|---|---|
-| 1 | `1_hajotest_panelek_PLA.3mf` | PLA Matte, 0,2 mm, texturált PEI |
-| 2 | `2_polc_targyak_PLA.3mf` | PLA Matte, 0,2 mm; polc 4 fal |
-| 3 | `3_finom_012mm_PLA.3mf` | PLA Matte, 0,12 mm; kosfej alá fa-támasz |
-| 4 | `4_kampok_huvelyek_PETG.3mf` | PETG Matte fekete, 0,2 mm: 6 kampó + 44 hüvely |
+| 1 | `1_hajotest_panelek_PLA.3mf` | PLA Matte fehér, 0,2 mm, texturált PEI |
+| 2 | `2_polc_targyak_PLA.3mf` | PLA Matte fehér, 0,2 mm; polc 4 fal |
+| 3 | `3_finom_012mm_PLA.3mf` | PLA Matte fehér, 0,12 mm; kosfej alá fa-támasz |
+| 4 | `4_kampok_huvelyek_PETG.3mf` | PETG Matte fekete, 0,2 mm: 6 kampó + 40 hüvely |
 
 ## Bevásárlólista
 
 - 6 mm-es nyír rétegelt lemez, 400×300 mm (barkácsáruházban méretre vágják).
-- **20 db 3,0×12 mm-es süllyesztett fejű, A2 rozsdamentes facsavar.**
-- Fúrószárak: Ø3,5, Ø4, Ø5, és egy süllyesztőfúró. Szigetelőszalag a mélységjelöléshez.
+- **19 db 3,0×12 mm-es süllyesztett fejű, A2 rozsdamentes facsavar** (vegyél 20-at).
+- Fúrószárak: Ø3,5, Ø4, Ø6, és egy süllyesztőfúró. Szigetelőszalag a mélységjelöléshez.
 - 2 komponensű epoxi (5 perces).
 - 5 db Ø3 mm-es csap. Lehet Ø3-as fapálca, vagy 1,75-ös filament dupla szála.
 - Festéshez:
@@ -54,10 +61,10 @@
 ### A) A falap előkészítése (1. nap)
 1. **Sablon:** nyomtasd ki a `sablon_falap_1to1.pdf` 6 lapját **tényleges méretben (100%)**. Mérd le a 100 mm-es vonalzót, aztán ragaszd össze a lapokat az átfedéseknél.
 2. **Rögzítés:** tedd a sablont a falapra, a fekete kontúr a lap széléhez essen, és ragaszd le festőszalaggal.
-3. **Piros ⊕ pontok (20 db):** fúrj **Ø3,5 mm-es átmenő** lyukat, majd elölről **Ø5 mm-rel 3 mm mélyen** (szalagzászló a fúrón 3 mm-nél).
-4. **Kék ○ pontok (20 db):** csak **Ø5 mm, 3 mm mélyen**. Ezek **nem mennek át** a lapon.
+3. **Piros ⊕ pontok (19 db):** fúrj **Ø3,5 mm-es átmenő** lyukat, majd elölről **Ø6 mm-rel 3 mm mélyen** (szalagzászló a fúrón 3 mm-nél).
+4. **Kék ○ pontok (17 db):** csak **Ø6 mm, 3 mm mélyen**. Ezek **nem mennek át** a lapon.
 5. **Lila ○ pontok (2 db):** **Ø4 mm, 3 mm mélyen**. Ide kerülnek a vitorlatartó pálcák.
-6. **Süllyesztés:** fordítsd meg a lapot, és süllyeszd a 20 átmenő furatot, hogy a csavarfej a hátoldallal egy síkban legyen.
+6. **Süllyesztés:** fordítsd meg a lapot, és süllyeszd a 19 átmenő furatot, hogy a csavarfej a hátoldallal egy síkban legyen.
 7. **Mielőtt leveszed a sablont:** grafitpapírral vagy ceruzával vidd át a lapra a horizont vonalát és a hajó körvonalát.
 
 ### B) Festés (1–2. nap)
@@ -89,10 +96,10 @@
    - a vitorla-panelre ragaszd a rudat, a térképre a két tekercset.
 
 ### E) Felszerelés a falapra (kb. 30 perc)
-22. **Hüvelyek:** nyomd bele mind a 40 hüvelyt a falap Ø5-ös fészkeibe. 2 mm-t kilógnak. Ha lazák, egy csepp pillanatragasztó elég.
+22. **Hüvelyek:** nyomd bele mind a 36 hüvelyt a falap Ø6-os fészkeibe. 2 mm-t kilógnak. Ha lazák, egy csepp pillanatragasztó elég.
 23. **Pálcák:** dugd be a 2 vitorlatartó pálcát a lila furatokba, egy csepp epoxival.
-24. **Felhelyezés:** tedd fel a modulokat a sablon címkéi szerint: **H01–H06** kampók, **M15/M16** panelek, **M01/M02 + M05/M06** hajó, **M11** kos, **M22/M23** polc. Mindegyik csak egyféleképpen ül rá a hüvelyekre.
-25. **Csavarozás:** fektesd a lapot óvatosan az elejére egy puha törölközőre, és hátulról hajtsd be a **20 csavart**, mindegyiket a piros furatokba.
+24. **Felhelyezés:** tedd fel a modulokat a sablon címkéi szerint: **H01–H06** kampók, **M15/M16** panelek, **M01/M02** hajó (az árbocnyereg és a kereszt a modullal együtt jön, nincs külön rögzítési pontjuk), **M11** kos, **M22/M23** polc. Mindegyik csak egyféleképpen ül rá a hüvelyekre.
+25. **Csavarozás:** fektesd a lapot óvatosan az elejére egy puha törölközőre, és hátulról hajtsd be a **19 csavart**, mindegyiket a piros furatokba.
 26. **Vitorla:** fordítsd vissza a lapot, és ragaszd a vitorlát a két pálcára és a vitorlarúdra.
 27. **Kötélzet (nem kötelező):** 2 zsinór az orrtól és a tattól az árbockosárig.
 28. **Polcra kerülnek:** gyűrűkúpok szilikon pöttyökkel, tálca, kincsesláda.
@@ -109,12 +116,14 @@
 - A polcon csak ékszer legyen, nehéz tárgy (például parfüm) ne.
 - Fürdőszobában a zuhanytól legalább 1–1,5 m-re legyen, ne radiátor fölött.
 - **Ellenőrizve:** a CAD-ben nincs nem szándékos ütközés, és egyik alkatrész sem lóg ki a lapról.
-- **Nincs még kipróbálva:** szeletelés és próbanyomtatás. A hüvelyek illeszkedését (Ø4,9 a Ø5-ös fészekben) érdemes először 1–2 darabbal kipróbálni.
+- **Falvastagság:** minden STL-en lemértem. A fő felületek mindenhol legalább 1 mm vastagok. Az árbockosárban, az árboc-keresztben és a hajótestben van néhány tized milliméteres élszilánk (a felület kevesebb mint 1%-a), ezeket a szeletelő egyszerűen kihagyja, látható hibát nem okoznak.
+- **Nincs még kipróbálva:** szeletelés és próbanyomtatás. A hüvelyek illeszkedését (Ø5,9 a Ø6-os fészekben) érdemes először 1–2 darabbal kipróbálni.
 
 ## CAD
 ```
 python build_fa.py      # STL + STEP + parts.csv + screws.json
 python plates_fa.py     # 4 tálca (3MF)
+python bambu_project.py # egyetlen több tálcás Bambu projekt
 python templates_fa.py  # falap-sablon + vitorla-stencil
 python export_viewer_fa.py <mappa>
 ```

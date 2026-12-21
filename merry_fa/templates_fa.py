@@ -101,8 +101,8 @@ def falap():
             ax.add_patch(plt.Circle((x, y), 2.0, fill=False, color="#90c", lw=0.9))
             ax.text(x + 3, y + 2.5, "pálca", fontsize=5, color="#90c")
         ax.text(20, 296, "GOING MERRY – FALAP 400×300 (1:1, ELÖLNÉZET)\n"
-                f"PIROS ⊕ ({n_s} db) = csavar + hüvely: Ø3,5 ÁTMENŐ furat, elölről Ø5 × 3 mm mély fészek, hátul süllyesztve\n"
-                f"KÉK ○ ({len(pts) - n_s} db) = csak hüvely: Ø5 × 3 mm mély fészek elölről (NEM megy át!)\n"
+                f"PIROS ⊕ ({n_s} db) = csavar + hüvely: Ø3,5 ÁTMENŐ furat, elölről Ø6 × 3 mm mély fészek, hátul süllyesztve\n"
+                f"KÉK ○ ({len(pts) - n_s} db) = csak hüvely: Ø6 × 3 mm mély fészek elölről (NEM megy át!)\n"
                 "LILA ○ (2 db) = vitorlatartó pálca: Ø4 × 3 mm mély · a címke = melyik alkatrész ül rajta\n"
                 "Fúrószárra ragassz szigetelőszalag-zászlót 3 mm-nél – ez a mélységütköző.",
                 fontsize=5.5, va="top")

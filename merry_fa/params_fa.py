@@ -40,9 +40,9 @@ SCREW = "3,0×12 mm süllyesztett fejű A2 rozsdamentes facsavar"
 PILOT_D = 2.5
 
 # ---- könnyű összeszerelés: illesztőhüvelyek ----------------------------------------
-# A falapban minden rögzítési pontnál: elölről Ø5 × 3 mm mély fészek + Ø3,5 átmenő furat,
-# hátul süllyesztve. A nyomtatott hüvely (Ø5 × 5) 3 mm-t ül a falapban, 2 mm-t az alkatrészben.
-SLEEVE = dict(od=4.9, id=3.4, L=5.0, in_board=3.0)
-SLEEVE_RECESS_D = 5.3          # fészek az alkatrész hátoldalán
+# A falapban minden rögzítési pontnál: elölről Ø6 × 3 mm mély fészek + Ø3,5 átmenő furat,
+# hátul süllyesztve. A nyomtatott hüvely (Ø5,9 × 5) 3 mm-t ül a falapban, 2 mm-t az alkatrészben.
+SLEEVE = dict(od=5.9, id=3.3, L=5.0, in_board=3.0)     # fal 1,3 mm
+SLEEVE_RECESS_D = 6.3          # fészek az alkatrész hátoldalán
 SLEEVE_RECESS_DEPTH = 2.2
 POST_PEG = 3.0                 # a vitorlatartó pálcák ennyivel lógnak a falapba (Ø4 vakfurat)

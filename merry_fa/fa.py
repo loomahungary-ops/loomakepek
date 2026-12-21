@@ -60,13 +60,31 @@ def tangerine_tree(x, y):
     return t   # a tatfedélzetre ragasztva (a hajó-modul része)
 
 
+def crows_nest():
+    """A régi árbockosár, de a hátoldala Z=2-nél levágva (különben a hengerpalást
+    érintőlegesen fut ki a Z=0 síkra -> 0,1 mm-es szilánkok)."""
+    return M.crows_nest().intersect(boxp(M.MAST_X - 30, M.MAST_X + 30, 0, 400, 2.0, 60))
+
+
+def flag():
+    """Egytömbű zászló 2,6 mm (kicsinyítve 1,9 mm) vastagon, betét-mélyedések nélkül –
+    a szalmakalapos koponyát stencillel / Posca-val festjük rá."""
+    w, h, t = 30.0, 18.0, 2.6
+    y_top = M.flag_parts()[4]
+    fx0, zc = M.MAST_X + 2.0, M.MAST_Z
+    b = boxp(fx0, fx0 + w, y_top - h, y_top, zc - t / 2, zc + t / 2)
+    b = M.try_fillet(b, "|Z and >X", 1.5)
+    b = b.union(M.cyl_y(M.MAST_X, zc, 3.2, y_top - h, y_top)).cut(M.cyl_y(M.MAST_X, zc, 1.6, y_top - h - 1, y_top + 1))
+    return b
+
+
 def ship_parts_old():
     """id -> (függvény, szín, név) a régi koordinátákban."""
     d = {
         "M01": (lambda: M.hull_half("bow"), "hull", "Hajótest – orr-fél"),
         "M02": (lambda: M.hull_half("stern"), "hull", "Hajótest – tat-fél"),
-        "M03": (M.crows_nest, "wood", "Árbockosár"),
-        "M04": (lambda: cq.Workplane().add(cq.Compound.makeCompound(list(M.flag_parts()[:4]))), "black", "Zászló (szalmakalapos koponya)"),
+        "M03": (crows_nest, "wood", "Árbockosár"),
+        "M04": (flag, "black", "Zászló (szalmakalapos koponya)"),
         "M05": (M.mast_saddle, "wood_dark", "Árboc-nyereg"),
         "M06": (M.parrel_base, "wood_dark", "Árboc–rúd kereszt"),
         "M07": (M.parrel_cap, "horn", "Kötél-X sapka"),
@@ -120,8 +138,9 @@ def ship_shapes():
     s, tx, ty = ship_transform()
     mtx = cq.Matrix([[s, 0, 0, tx], [0, s, 0, ty], [0, 0, s, 0]])
     out = {}
-    key_of = {"M01": "hull_bow", "M02": "hull_stern", "M05": "saddle", "M06": "parrel", "M11": "sheep_neck"}
-    screw_idx = {"M01": {1}, "M02": {0}, "M05": set(), "M06": {1}, "M11": {0}}
+    # a nyereg (M05) és az árboc-kereszt (M06) a hajó-modulba ragasztva, a falaphoz nem rögzítjük
+    key_of = {"M01": "hull_bow", "M02": "hull_stern", "M11": "sheep_neck"}
+    screw_idx = {"M01": {1}, "M02": {0}, "M11": {0}}
     for k, shp in shapes.items():
         n = shp.scale(s).translate(V(tx, ty, 0))
         w = cq.Workplane().add(n)

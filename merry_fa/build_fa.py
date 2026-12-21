@@ -21,12 +21,12 @@ C = dict(
     yellow=(0.98, 0.80, 0.30), black=(0.08, 0.08, 0.09), sail=(0.96, 0.93, 0.85), tree=(0.30, 0.55, 0.22),
     orange=(0.98, 0.55, 0.12), petg_black=(0.06, 0.06, 0.07), gold=(0.85, 0.66, 0.25),
 )
-PLA, PETG = "PLA Matte (festve)", "PETG Matte fekete (festés nélkül)"
+PLA, PETG = "PLA Matte fehér (festve)", "PETG Matte fekete (festés nélkül)"
 
 SHIP_INFO = {  # id: (nyomtatási helyzet, megjegyzés)
     "M01": ("as_is", "hátoldallal lefelé; 0,2 mm, 3 fal, 15% gyroid"),
     "M02": ("as_is", "mint fent; Ø3 illesztőcsappal + ragasztva az M01-hez"),
-    "M03": ("as_is", "0,12 mm"), "M04": ("as_is", "0,12 mm; feketére festve, koponya fehér, kalap sárga-piros"),
+    "M03": ("as_is", "0,12 mm"), "M04": ("y_up", "állítva (a cső függőleges); feketére festve, koponya stencillel"),
     "M05": ("as_is", ""), "M06": ("as_is", "4 fal"), "M07": ("as_is", ""),
     "M10": ("as_is", "hátoldallal lefelé, 0,12 mm; Jolly Roger stencillel"),
     "M11": ("as_is", ""), "M12": ("as_is", "0,12 mm; fa-támasz a pofa alá"), "M13": ("as_is", "0,12 mm"), "M14": ("as_is", "0,12 mm"),
@@ -42,6 +42,8 @@ def orient(shape, mode):
         s = s.rotate((0, 0, 0), (0, 1, 0), 180)
     elif mode == "y_up":
         s = s.rotate((0, 0, 0), (1, 0, 0), 90)
+    elif mode == "flagflat":
+        s = s.rotate((0, 0, 0), (1, 0, 0), 0)
     elif mode == "side":
         s = s.rotate((0, 0, 0), (0, 1, 0), 90)
     elif mode == "lid":
