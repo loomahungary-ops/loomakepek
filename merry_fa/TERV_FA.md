@@ -22,21 +22,22 @@
 | Polc | x 15–385, teteje y 44, 60 mm mély, 2 félből, 4 konzollal |
 | A polcon | láda · 3 gyűrűkúp · tálca |
 
-## Nyomtatás: 4 tálca
+## Nyomtatás: 3 tálca
 
-**Egy fájlban az összes tálca:** `out/Going_Merry_osszes_talca.3mf`. Megnyitás után a Bambu Studióban:
-1. Válaszd ki a nyomtatót (P1S).
-2. Állítsd be a filamenteket: az **1. filament PLA Matte fehér**, a **2. filament PETG Matte fekete**.
+**Egy fájlban az összes tálca:** `out/Going_Merry_osszes_talca.3mf`. Megnyitás után:
+1. Válaszd ki a P1S-t.
+2. Az **1. filament PLA Matte fehér**, a **2. filament PETG Matte fekete**.
 3. Nyomd meg a „Slice all” gombot.
 
-A rétegmagasság, a fal- és a kitöltés-beállítás már az objektumokon van. Ezt a fájlt nem tudtam Bambu Studióban kipróbálni. Ha nem nyílik meg rendesen, használd a 4 különálló fájlt az `out/talcak/` mappából:
+A különálló tálcák az `out/talcak/` mappában vannak:
 
-| Tálca | Fájl | Anyag / réteg |
+| Tálca | Fájl | Anyag |
 |---|---|---|
-| 1 | `1_hajotest_panelek_PLA.3mf` | PLA Matte fehér, 0,2 mm, texturált PEI |
-| 2 | `2_polc_targyak_PLA.3mf` | PLA Matte fehér, 0,2 mm; polc 4 fal |
-| 3 | `3_finom_012mm_PLA.3mf` | PLA Matte fehér, 0,12 mm; kosfej alá fa-támasz |
-| 4 | `4_kampok_huvelyek_PETG.3mf` | PETG Matte fekete, 0,2 mm: 6 kampó + 40 hüvely |
+| 1 | `1_hajotest_panelek_finom_PLA.3mf`: hajótest, panelek, vitorla, kos, zászló, árbockosár, fák | PLA Matte fehér, texturált PEI |
+| 2 | `2_polc_targyak_PLA.3mf`: polc, láda, kúpok, tálca, rudak | PLA Matte fehér; polc 4 fal |
+| 3 | `3_kampok_huvelyek_PETG.3mf`: 6 kampó + 40 hüvely | PETG Matte fekete |
+
+Az 1. tálcán az apró részek (kosfej, szarvak, vitorla, zászló, árbockosár, fák) objektumszintű 0,12 mm-es rétegmagasságot kaptak, a többi 0,2 mm. Ha a Bambu Studio szól, hogy egy tálcán nem lehet kétféle rétegmagasság, állítsd az egész tálcát 0,16 mm-re.
 
 ## Bevásárlólista
 

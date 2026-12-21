@@ -17,11 +17,11 @@ STRIDE = BED * 1.2
 
 # tálcánkénti / alkatrészenkénti beállítások
 PLATE_CFG = {
-    "1_hajotest_panelek_PLA": dict(layer="0.2", ext="1"),
+    "1_hajotest_panelek_finom_PLA": dict(layer="0.2", ext="1"),
     "2_polc_targyak_PLA": dict(layer="0.2", ext="1"),
-    "3_finom_012mm_PLA": dict(layer="0.12", ext="1"),
-    "4_kampok_huvelyek_PETG": dict(layer="0.2", ext="2"),
+    "3_kampok_huvelyek_PETG": dict(layer="0.2", ext="2"),
 }
+FINE = {"M10", "M11", "M12", "M13", "M14", "M04", "M03", "M05", "M06", "M07", "M35", "M36", "M32"}   # 0,12 mm
 PART_CFG = {
     "M22": dict(wall_loops="4", sparse_infill_density="20%"), "M23": dict(wall_loops="4", sparse_infill_density="20%"),
     "M01": dict(wall_loops="3", sparse_infill_density="15%"), "M02": dict(wall_loops="3", sparse_infill_density="15%"),
@@ -52,6 +52,8 @@ def main():
             objs.append(mesh_xml(mm, oid))
             items.append(f'  <item objectid="{oid}" transform="1 0 0 0 1 0 0 0 1 {c[0] + ox:.4f} {c[1] + oy:.4f} 0" printable="1"/>')
             cfg = dict(PLATE_CFG[pname])
+            if pid in FINE:
+                cfg["layer"] = "0.12"
             extra = PART_CFG.get(pid) or (PART_CFG["H"] if pid.startswith("H") else {})
             md = [f'    <metadata key="name" value="{pid}_{k}"/>',
                   f'    <metadata key="extruder" value="{cfg["ext"]}"/>',
