@@ -75,6 +75,7 @@ def part_list():
         ("M26", "Kincsesláda – test", fa.chest_body, 1, "wood", "y_up", PLA, ""),
         ("M27", "Kincsesláda – fedél", fa.chest_lid, 1, "wood", "lid", PLA, "lapos oldalán"),
     ]
+    L += [("S01", "Illesztőhüvely Ø5×5", fa.sleeve, 0, "petg_black", "as_is", PETG, "állítva; a darabszám a rögzítési pontok száma")]
     L += [(f"H0{i+1}", "Nyakláncakasztó", (lambda x=x: fa.hook(x)), 1, "petg_black", "side", PETG,
            "oldalán fekve; 4 fal, 40%") for i, x in enumerate(P.HOOKS_X)]
     return L
@@ -86,7 +87,8 @@ def main():
     for pid, name, fn, qty, col, mode, mat, note in part_list():
         shp = fa.solid_of(fn())
         assert shp.isValid(), pid
-        shapes[pid] = shp; colors[pid] = col
+        if pid != "S01":
+            shapes[pid] = shp; colors[pid] = col
         cq.exporters.export(cq.Workplane().add(shp), f"{OUT}/step/{pid}.step")
         pr = orient(shp, mode)
         cq.exporters.export(cq.Workplane().add(pr), f"{OUT}/stl/{pid}.stl", tolerance=0.02, angularTolerance=0.15)
@@ -97,10 +99,17 @@ def main():
         print(f"{pid:4s} {name:32s} {bb.xlen:5.0f}x{bb.ylen:4.0f}x{bb.zlen:4.0f}", flush=True)
     for i, x in enumerate(P.RING_CONES_X[1:]):
         shapes[f"M24_{i+2}"] = fa.solid_of(fa.ring_cone(x)); colors[f"M24_{i+2}"] = "cream"
+    posts = [[round(v, 1) for v in fa.to_new(*p)] for p in fa.M.SAIL_POSTS]
+    json.dump(dict(points={k: [[round(x, 1), round(y, 1), s] for (x, y, s) in v] for k, v in fa.POINTS.items()}, posts=posts),
+              open(f"{OUT}/screws.json", "w"), indent=1)
+    n_pts = sum(len(v) for v in fa.POINTS.values()); n_scr = sum(s for v in fa.POINTS.values() for (_, _, s) in v)
+    for r in rows:
+        if r["id"] == "S01":
+            r["db"] = n_pts + 4; r["megjegyzes"] += " (+4 tartalék)"
+    print(f"rögzítési pontok: {n_pts} (hüvely), ebből csavaros: {n_scr}")
     with open(f"{OUT}/parts.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    json.dump({k: [[round(x, 1), round(y, 1)] for (x, y) in v] for k, v in fa.SCREWS.items()},
-              open(f"{OUT}/screws.json", "w"), indent=1)
+
 
     print("\nÜtközések (>1 mm³):")
     ids = list(shapes); bad = 0
@@ -119,7 +128,7 @@ def main():
     R = P.BOARD_R
     for k, s in shapes.items():
         b = s.BoundingBox()
-        if b.xmin < 2 or b.xmax > P.BOARD_W - 2 or b.ymin < 2 or b.ymax > P.BOARD_H - 2 or b.zmin < -0.01:
+        if b.xmin < 2 or b.xmax > P.BOARD_W - 2 or b.ymin < 2 or b.ymax > P.BOARD_H - 2 or (b.zmin < -0.01 and k not in ("M33", "M34")):
             print("  kilóg / falapba ér:", k, [round(v) for v in (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin)]); out += 1
     print("kilógó alkatrész:", out)
     return shapes, colors

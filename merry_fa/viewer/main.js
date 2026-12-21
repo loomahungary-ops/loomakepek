@@ -86,7 +86,7 @@ function paintedBoardTexture() {
     for (const [dx, dy, r] of puffs) { g.beginPath(); g.arc(X(cx + dx * sc), Y(cy + dy * sc), r * sc * s * 0.92, 0, 7); g.fill(); }
     g.fillStyle = 'rgba(200,218,238,0.9)'; g.fillRect(X(cx - 52 * sc), Y(cy - 4 * sc), 104 * sc * s, 6 * sc * s);
   };
-  cloud(150, 278, 0.55); cloud(330, 285, 0.5); cloud(230, 150, 0.35); cloud(120, 245, 0.35); cloud(345, 245, 0.4);
+  cloud(130, 280, 0.5); cloud(290, 286, 0.45); cloud(205, 150, 0.3); cloud(110, 248, 0.32); cloud(300, 250, 0.36);
   // tenger: ecsetvonások + habos hullámok
   for (let y = 12; y < horizon - 4; y += 9) {
     g.strokeStyle = `rgba(150,200,245,${0.25 + 0.3 * (y / horizon)})`; g.lineWidth = 3;
@@ -408,13 +408,13 @@ new GLTFLoader().parse(bin, '', (gltf) => {
 
 // --------------------------------------------------------- UI
 const VIEWS = {
-  front: { pos: [225, 150, 1000], target: [225, 150, 15] },
-  angle: { pos: [-170, 300, 760], target: [225, 145, 15] },
-  side: { pos: [760, 190, 420], target: [225, 150, 20] },
-  lion: { pos: [40, 200, 260], target: [125, 180, 35] },
-  sail: { pos: [280, 260, 330], target: [228, 200, 25] },
-  shelf: { pos: [330, 120, 330], target: [225, 60, 30] },
-  back: { pos: [225, 150, -800], target: [225, 150, 0] },
+  front: { pos: [BW / 2, 150, 950], target: [BW / 2, 150, 15] },
+  angle: { pos: [-190, 300, 720], target: [BW / 2, 145, 15] },
+  side: { pos: [700, 190, 400], target: [BW / 2, 150, 20] },
+  lion: { pos: [20, 200, 250], target: [105, 175, 35] },
+  sail: { pos: [250, 250, 320], target: [BW / 2, 195, 25] },
+  shelf: { pos: [300, 120, 320], target: [BW / 2, 60, 30] },
+  back: { pos: [BW / 2, 150, -800], target: [BW / 2, 150, 0] },
 };
 function setView(name) {
   const v = VIEWS[name] || VIEWS.front;

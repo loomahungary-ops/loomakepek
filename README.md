@@ -1,6 +1,6 @@
 # One Piece ékszertartók
 
-## Going Merry – falapos változat (45×30 cm festett fa + nyomtatott elemek) ★ legújabb
+## Going Merry – falapos változat (40×30 cm festett fa + nyomtatott elemek, hüvelyes összeszerelés) ★ legújabb
 
 - Terv: [`merry_fa/TERV_FA.md`](merry_fa/TERV_FA.md) · 3D: `merry_fa/latvanyterv_3d.html` · sablon: `merry_fa/sablon_falap_1to1.pdf` · tálcák: `merry_fa/out/talcak/`
 

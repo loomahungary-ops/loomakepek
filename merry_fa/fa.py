@@ -9,7 +9,20 @@ import merry as M
 import params_fa as P
 
 V = cq.Vector
-SCREWS = {}          # alkatrész -> [(x, y)] csavarpontok a falapon (új koordináták)
+SCREWS = {}          # régi kulcsok (belső használat)
+POINTS = {}          # alkatrész-id -> [(x, y, csavar?)] rögzítési pontok a falapon (új koordináták)
+
+
+def mount(w, pid, pts, screws, pilot_depth=7.5):
+    """Hüvely-fészek (+ csavar-előfurat, ha kell) a hátoldalon; a pontok feljegyzése."""
+    POINTS[pid] = []
+    for i, (x, y) in enumerate(pts):
+        scr = i in screws
+        POINTS[pid].append((float(x), float(y), scr))
+        w = w.cut(M.cyl_z(x, y, P.SLEEVE_RECESS_D / 2, -1, P.SLEEVE_RECESS_DEPTH))
+        if scr:
+            w = w.cut(M.cyl_z(x, y, P.PILOT_D / 2, -1, pilot_depth))
+    return w
 
 # --- a régi modell paramétereinek átállítása -----------------------------------------
 M.YARD_X0, M.YARD_X1 = P.SHIP_YARD_X
@@ -44,8 +57,7 @@ def tangerine_tree(x, y):
         d2 = dx * dx + dy * dy
         zs = zc + math.sqrt(9.5 ** 2 - d2)
         t = t.union(M.sph(x + dx, y + 22 + dy, zs - 0.45, 2.0))
-    t = M.back_pilots(t, f"tree_{int(x)}", [(x, y + 21)], depth=9)
-    return t
+    return t   # a tatfedélzetre ragasztva (a hajó-modul része)
 
 
 def ship_parts_old():
@@ -79,8 +91,8 @@ def ship_old_shapes():
     M.SCREWS.clear()
     out = {k: solid_of(f()) for k, (f, c, n) in ship_parts_old().items()}
     # a régi tervben a pálcák a 4 mm-es hátlapba is belelógtak – itt a falap előtt végződnek
-    for k in ("M33", "M34"):
-        out[k] = out[k].intersect(cq.Solid.makeBox(1000, 1000, 100, V(-100, -100, 0.0)))
+    for k in ("M33", "M34"):        # a pálca POST_PEG mm-rel a falapba lóg (Ø4 vakfurat)
+        out[k] = out[k].intersect(cq.Solid.makeBox(1000, 1000, 100, V(-100, -100, -P.POST_PEG / P.SHIP_SCALE)))
     return out, {k: list(v) for k, v in M.SCREWS.items()}
 
 
@@ -108,16 +120,14 @@ def ship_shapes():
     s, tx, ty = ship_transform()
     mtx = cq.Matrix([[s, 0, 0, tx], [0, s, 0, ty], [0, 0, s, 0]])
     out = {}
-    key_of = {"M01": "hull_bow", "M02": "hull_stern", "M05": "saddle", "M06": "parrel",
-              "M11": "sheep_neck", "M35": f"tree_{int(P.TREES_OLD[0][0])}", "M36": f"tree_{int(P.TREES_OLD[1][0])}"}
+    key_of = {"M01": "hull_bow", "M02": "hull_stern", "M05": "saddle", "M06": "parrel", "M11": "sheep_neck"}
+    screw_idx = {"M01": {1}, "M02": {0}, "M05": set(), "M06": {1}, "M11": {0}}
     for k, shp in shapes.items():
         n = shp.scale(s).translate(V(tx, ty, 0))
         w = cq.Workplane().add(n)
         if k in key_of:
             pts = [to_new(*p) for p in screws[key_of[k]]]
-            SCREWS[k] = pts
-            for (x, y) in pts:
-                w = w.cut(M.cyl_z(x, y, P.PILOT_D / 2, -1, 7.5))
+            w = mount(w, k, pts, screw_idx[k])
         if k in ("M01", "M02"):                        # illesztőcsapok Ø3 (1,75 filament 2 szála / Ø3 pálca)
             for (y, z) in ((62, 10), (92, 10)):
                 xn, yn = to_new(M.HULL_SPLIT_X, y)
@@ -130,14 +140,16 @@ def ship_shapes():
 def _with_panel_params(fn):
     def g(*a):
         M.JIB, M.SCROLL = P.JIB, P.SCROLL
-        M.SCREWS.clear()
-        r = fn(*a)
-        for k, v in M.SCREWS.items():
-            SCREWS[k] = list(v)
-        return r
+        return fn(*a)
     return g
 
-earring_panel = _with_panel_params(M.earring_panel)
+
+def earring_panel(kind):
+    M.JIB, M.SCROLL = P.JIB, P.SCROLL
+    M.SCREWS.clear()
+    p = M.earring_panel(kind)
+    legs = M.SCREWS["panel_" + kind]
+    return mount(p, "M15" if kind == "jib" else "M16", legs, {0, 3}, pilot_depth=11)
 jib_spar = _with_panel_params(M.jib_spar)
 scroll_roll = _with_panel_params(M.scroll_roll)
 
@@ -162,11 +174,8 @@ def hook(x):
             wp = f
     except Exception:
         pass
-    pts = [(x, y0 + 7), (x, y0 + h["base_h"] - 5)]
-    SCREWS[f"hook_{int(x)}"] = pts
-    for (px, py) in pts:
-        wp = wp.cut(M.cyl_z(px, py, P.PILOT_D / 2, -1, h["base_t"] - 1.2))
-    return wp
+    pts = [(x, y0 + h["base_h"] - 6), (x, y0 + 6)]       # felül csavar, alul csak hüvely
+    return mount(wp, f"H0{P.HOOKS_X.index(x) + 1}", pts, {0}, pilot_depth=h["base_t"] - 1.2)
 
 
 # --- polc két félből ------------------------------------------------------------------
@@ -202,9 +211,8 @@ def shelf_half(side):
         pilots.append((bx, yb - b["drop"] + 8))
     for px in np.linspace(x0 + 30, x1 - 30, 3):
         pilots.append((float(px), yt + P.SHELF_BACK_UP - 8))
-    SCREWS["shelf_" + side] = pilots
-    for (px, py) in pilots:
-        s = s.cut(M.cyl_z(px, py, P.PILOT_D / 2, -1, BT - 1.2))
+    nb = len(pilots) - 3                                   # konzolok + középső hátléc-pont csavaros
+    s = mount(s, "M22" if side == "L" else "M23", pilots, set(range(nb)) | {nb + 1}, pilot_depth=BT - 1.2)
     # összekötő csapok a vágásnál (Ø3,2 × 2×8 mm)
     for (py, pz) in ((yt - T / 2, 15), (yt - T / 2, 45), (yt + 8, BT / 2)):
         s = s.cut(M.cyl_x(py, pz, 1.6, P.SHELF_SPLIT_X - 8, P.SHELF_SPLIT_X + 8))
@@ -222,6 +230,13 @@ ring_cone = _with_shelf_params(M.ring_cone)
 tray = _with_shelf_params(M.tray)
 chest_body = _with_shelf_params(M.chest_body)
 chest_lid = _with_shelf_params(M.chest_lid)
+
+
+def sleeve():
+    """Illesztőhüvely: a falap Ø5 fészkébe nyomva 2 mm-t lóg ki; erre ül az alkatrész fészke."""
+    d = P.SLEEVE
+    t = M.cyl_z(0, 0, d["od"] / 2, 0, d["L"]).cut(M.cyl_z(0, 0, d["id"] / 2, -1, d["L"] + 1))
+    return M.try_fillet(t, ">Z or <Z", 0.4)
 
 
 def board():

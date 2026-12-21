@@ -76,28 +76,38 @@ def falap():
         pid = os.path.basename(f)[:-5]
         s = cq.importers.importStep(f).val()
         items.append((pid, shadow(s, 1.0)))
-    screws = json.load(open(f"{OUT}/screws.json"))
-    pts = [tuple(p) for v in screws.values() for p in v]
-    sx, sy, _ = fa.ship_transform()[0], None, None
+    js = json.load(open(f"{OUT}/screws.json"))
+    pts = [(pid, x, y, scr) for pid, v in js["points"].items() for (x, y, scr) in v]
+    posts = js["posts"]
+    n_s = sum(1 for p in pts if p[3])
 
     def draw(ax):
         draw_poly(ax, outline, color="k", lw=1.4)
         ax.plot([0, P.BOARD_W], [122, 122], color="#888", lw=0.5, ls=":")
         ax.text(4, 124, "horizont (ég / tenger határa – festés)", fontsize=5, color="#666")
         for pid, g in items:
-            draw_poly(ax, g, color="#1f5fae", lw=0.5, ls="--")
+            draw_poly(ax, g, color="#1f5fae", lw=0.45, ls="--")
             c = g.representative_point()
-            ax.text(c.x, c.y, pid, fontsize=5.5, color="#1f5fae", ha="center", va="center")
-        for (x, y) in pts:
-            ax.plot(x, y, "+", color="#c00", ms=8, mew=0.8)
-            ax.add_patch(plt.Circle((x, y), 1.75, fill=False, color="#c00", lw=0.6))
-        ax.text(20, 296, "GOING MERRY – FALAP 450×300 (1:1, ELÖLNÉZET)\n"
-                "fekete: falap kontúrja (R15 sarkok) · kék szaggatott: nyomtatott alkatrészek helye (ide NE kerüljön lakk-csepp, ezt fested alá)\n"
-                f"piros +: Ø3,5 átmenő furat elölről fúrva, HÁTUL SÜLLYESZTVE – {P.SCREW} hátulról az alkatrész előfuratába\n"
-                f"összesen {len(pts)} csavar · a fúrás után a sablont vedd le, és fesd meg a lapot",
+            ax.text(c.x, c.y, pid, fontsize=5.5, color="#1f5fae", ha="center", va="center", alpha=0.7)
+        for (pid, x, y, scr) in pts:
+            if scr:
+                ax.add_patch(plt.Circle((x, y), 2.5, fill=False, color="#c00", lw=0.9))
+                ax.plot(x, y, "+", color="#c00", ms=9, mew=0.9)
+            else:
+                ax.add_patch(plt.Circle((x, y), 2.5, fill=False, color="#06c", lw=0.9))
+                ax.plot(x, y, ".", color="#06c", ms=2)
+            ax.text(x + 3.2, y + 2.6, pid, fontsize=5, color="#c00" if scr else "#06c", fontweight="bold")
+        for (x, y) in posts:
+            ax.add_patch(plt.Circle((x, y), 2.0, fill=False, color="#90c", lw=0.9))
+            ax.text(x + 3, y + 2.5, "pálca", fontsize=5, color="#90c")
+        ax.text(20, 296, "GOING MERRY – FALAP 400×300 (1:1, ELÖLNÉZET)\n"
+                f"PIROS ⊕ ({n_s} db) = csavar + hüvely: Ø3,5 ÁTMENŐ furat, elölről Ø5 × 3 mm mély fészek, hátul süllyesztve\n"
+                f"KÉK ○ ({len(pts) - n_s} db) = csak hüvely: Ø5 × 3 mm mély fészek elölről (NEM megy át!)\n"
+                "LILA ○ (2 db) = vitorlatartó pálca: Ø4 × 3 mm mély · a címke = melyik alkatrész ül rajta\n"
+                "Fúrószárra ragassz szigetelőszalag-zászlót 3 mm-nél – ez a mélységütköző.",
                 fontsize=5.5, va="top")
     tiled(os.path.join(HERE, "sablon_falap_1to1.pdf"), draw, 0, 0, P.BOARD_W, P.BOARD_H, "Going Merry – falap sablon")
-    return len(pts)
+    return f"{len(pts)} pont, {n_s} csavar"
 
 
 def stencil():

@@ -1,76 +1,120 @@
-# Going Merry ékszertartó – falapos változat
+# Going Merry ékszertartó – falapos változat (40×30 cm)
 
-![szemből](renders/front.png)
+![ferdén](renders/angle.png)
 
-**Felépítés:** egy 450×300 mm-es festett rétegelt lemez, rajta 3D nyomtatott elemek. Fából csak a falap készül, minden más nyomtatott. A **6 nyakláncakasztó fekete PETG Matte**, festés nélkül. A többi alkatrész **PLA Matte**, kézzel festve.
-3D látványterv: `latvanyterv_3d.html` (böngészőben megnyitható, forgatható).
+**Felépítés:** 400×300 mm-es festett rétegelt lemez, rajta 3D nyomtatott elemek. Fából csak a falap készül.
+- **Festett részek:** PLA Matte.
+- **Kampók és illesztőhüvelyek:** fekete PETG Matte, festés nélkül.
+
+**3D látványterv:** `latvanyterv_3d.html` (böngészőben forgatható).
+
+**Összeszerelés:** az alkatrészek apró **illesztőhüvelyekre** ülnek, így mindegyik csak egyféleképpen kerülhet a helyére. Hátulról mindössze **20 csavar** kell.
 
 ## Elrendezés (mm, a falap bal alsó sarkától)
 
-| Elem | Hely | Megjegyzés |
-|---|---|---|
-| Falap | 450 × 300 × 6, R15 sarkok | nyír rétegelt lemez, a horizont y = 122-nél |
-| Going Merry relief | x 94–362, y 104–277 | a `merry/` modell 0,82-es méretben + 2 mandarinfa a taton |
-| Kampók (6 db) | x 24/49/74 és 376/401/426, y 249–275 | 30 mm-re állnak ki a lapból, így a láncok a fülbevalók előtt lógnak |
-| Fülbevaló-vitorla (bal) | x 14–84, y 128–228 | 18 pár fülbevaló |
-| Térkép-tekercs (jobb) | x 372–436, y 128–222 | 18 pár fülbevaló |
-| Polc | x 20–430, teteje y 44, 60 mm mély | 2 félből, 4 konzollal, elöl kis peremmel |
-| Polcon | láda x 40–96 · 3 gyűrűkúp x 176/216/256 · tálca x 306–396 | |
+| Elem | Hely |
+|---|---|
+| Falap | 400 × 300 × 6, R15 lekerekített sarkok, horizont y = 122 |
+| Going Merry | x 81–319, y 104–258 (a `merry/` modell 0,73-as méretben, 2 mandarinfával) |
+| Kampók | x 18 / 41 / 64 és 336 / 359 / 382, a lapból 30 mm-re állnak ki |
+| Fülbevaló-vitorla | x 8–74, y 128–228 (18 pár) |
+| Térkép-tekercs | x 326–392, y 128–222 (18 pár) |
+| Polc | x 15–385, teteje y 44, 60 mm mély, 2 félből, 4 konzollal |
+| A polcon | láda · 3 gyűrűkúp · tálca |
 
-## Alkatrészek
-
-Az alkatrészlista az `out/parts.csv`-ben van, az STL-ek az `out/stl/` mappában, nyomtatási helyzetben.
-
-- **Hajó (M01–M14, M30–M36):** hajótest 2 félből, árbockosár, zászló, nyereg, árboc-kereszt, kötél-X sapka, vitorla, kosfej (nyak, fej, 2 szarv), árboc, vitorlarúd, zászlórúd, 2 vitorlatartó pálca, 2 mandarinfa.
-- **Fülbevaló-panelek (M15–M19):** vitorla rúddal, térkép két tekerccsel.
-- **Polc és tárgyak (M22–M27):** 2 polcfél, 3 gyűrűkúp, tálca, kincsesláda (test és fedél).
-- **Kampók (H01–H06):** fekete PETG Matte, 4 fal, 40% kitöltés, az oldalukon fekve nyomtatva.
-
-## Nyomtatás: 4 tálca
-
-A fájlok az `out/talcak/` mappában vannak, Bambu Studióban megnyithatók.
+## Nyomtatás: 4 tálca (`out/talcak/`)
 
 | Tálca | Fájl | Anyag / réteg |
 |---|---|---|
 | 1 | `1_hajotest_panelek_PLA.3mf` | PLA Matte, 0,2 mm, texturált PEI |
-| 2 | `2_polc_targyak_PLA.3mf` | PLA Matte, 0,2 mm; a polcok 4 fallal |
-| 3 | `3_finom_012mm_PLA.3mf` | PLA Matte, 0,12 mm; a kosfejhez fa-támasz (tree support) |
-| 4 | `4_kampok_PETG_fekete.3mf` | PETG Matte fekete, 0,2 mm, ragasztóstift a lapra |
+| 2 | `2_polc_targyak_PLA.3mf` | PLA Matte, 0,2 mm; polc 4 fal |
+| 3 | `3_finom_012mm_PLA.3mf` | PLA Matte, 0,12 mm; kosfej alá fa-támasz |
+| 4 | `4_kampok_huvelyek_PETG.3mf` | PETG Matte fekete, 0,2 mm: 6 kampó + 44 hüvely |
 
-Kb. 570 g PLA és 12 g PETG kell hozzá. Becsült nyomtatási idő: kb. 20–24 óra. Ez csak becslés, mert még nincs felszeletelve.
+## Bevásárlólista
 
-## Anyaglista
+- 6 mm-es nyír rétegelt lemez, 400×300 mm (barkácsáruházban méretre vágják).
+- **20 db 3,0×12 mm-es süllyesztett fejű, A2 rozsdamentes facsavar.**
+- Fúrószárak: Ø3,5, Ø4, Ø5, és egy süllyesztőfúró. Szigetelőszalag a mélységjelöléshez.
+- 2 komponensű epoxi (5 perces).
+- 5 db Ø3 mm-es csap. Lehet Ø3-as fapálca, vagy 1,75-ös filament dupla szála.
+- Festéshez:
+  - fehér gesso vagy akril alapozó;
+  - akril festékek (például Pentart);
+  - **Posca** akril filc (PC-1M, PC-3M);
+  - vizes bázisú **poliuretán matt lakk**.
+- 3M VHB vagy Tesa Powerbond szalag, 1 m.
+- 1 mm-es pamut- vagy jutazsinór (a kötélzethez, nem kötelező).
+- Szilikon csúszásgátló pöttyök.
 
-- 6 mm-es nyír rétegelt lemez, 450×300 mm. A barkácsáruházban méretre vágják, a sarkokat R15-re csiszolod vagy fűrészeled.
-- **42 db 3,0×12 mm-es süllyesztett fejű, A2 rozsdamentes facsavar.**
-- 3 db Ø3×16 mm-es csap a két polcfél közé, plusz 2 db a hajótest két feléhez. Lehet Ø3-as fapálca vagy 1,75 mm-es filamentből 2 szál.
-- 2 komponensű epoxi ragasztó.
-- Akril festékek, alapozó, vizes bázisú **poliuretán matt lakk**.
-- 3M VHB vagy Tesa Powerbond kétoldalú ragasztó a csempéhez (lásd lent).
-- 1 mm-es pamut- vagy jutazsinór a kötélzethez (két szál az orrtól és a tattól az árbockosárig).
-- Szilikon csúszásgátló pöttyök a gyűrűkúpok alá.
+---
 
-## Elkészítés
+## Összeszerelés lépésről lépésre
 
-1. **Fúrás:** nyomtasd ki a `sablon_falap_1to1.pdf`-et tényleges méretben (100%), és mérd le a 100 mm-es vonalzót. Ragaszd össze, és rögzítsd a lapra. A 42 piros + jelnél fúrj elölről **Ø3,5 mm-es** lyukat, majd hátul süllyesztőfúróval mélyítsd, hogy a csavarfej a hátoldallal egy síkban legyen. Ez fontos, mert a hátoldalt ragasztod a csempére.
-2. **Festés:** csiszold át a lapot (P180, majd P240), és alapozd le. Az ég és a tenger színátmenete a horizont vonaláig (y = 122) tart, a tengerre fehér habos hullámok kerülnek a látványterv szerint. A hajó helyét elég kékre festeni, azt a relief eltakarja. Végül 2–3 réteg PU lakk mindenhova: a hátoldalra, a szélekre és a furatokba is.
-3. **Nyomtatott részek festése:** a hajótest barna, a kosfej fehér, a szarvak sárgák. A vitorlára a `sablon_vitorla_stencil.pdf` alapján fested a szalmakalapos koponyát, a térképre iránytűt és piros szaggatott útvonalat. Ezekre is PU lakk kerül. A **kampókat ne fesd le**, azok feketén maradnak.
-4. **Összeszerelés:** a két hajótestfelet csapokkal és epoxival ragaszd össze, a két polcfelet ugyanígy. Ezután minden elemet **hátulról csavarozz fel** a falapra. Az árboc, a vitorlarúd, a vitorla és a zászló epoxival kerül a helyére. Végül kösd fel a zsinórokat.
-5. **Felragasztás a csempére:** zsírtalanítsd a csempét izopropil-alkohollal. A hátoldalra egyenletesen ossz el **legalább 8 db 10 cm-es VHB csíkot**, ez kb. 150 cm² felület. A szalag ne kerüljön fuga fölé. Ragasztás után 30 másodpercig erősen nyomd a falhoz, és 24 óráig ne akassz rá semmit. A teljes súly kb. 0,55 kg (falap) + 0,6 kg (nyomtatott részek) + az ékszerek.
+### A) A falap előkészítése (1. nap)
+1. **Sablon:** nyomtasd ki a `sablon_falap_1to1.pdf` 6 lapját **tényleges méretben (100%)**. Mérd le a 100 mm-es vonalzót, aztán ragaszd össze a lapokat az átfedéseknél.
+2. **Rögzítés:** tedd a sablont a falapra, a fekete kontúr a lap széléhez essen, és ragaszd le festőszalaggal.
+3. **Piros ⊕ pontok (20 db):** fúrj **Ø3,5 mm-es átmenő** lyukat, majd elölről **Ø5 mm-rel 3 mm mélyen** (szalagzászló a fúrón 3 mm-nél).
+4. **Kék ○ pontok (20 db):** csak **Ø5 mm, 3 mm mélyen**. Ezek **nem mennek át** a lapon.
+5. **Lila ○ pontok (2 db):** **Ø4 mm, 3 mm mélyen**. Ide kerülnek a vitorlatartó pálcák.
+6. **Süllyesztés:** fordítsd meg a lapot, és süllyeszd a 20 átmenő furatot, hogy a csavarfej a hátoldallal egy síkban legyen.
+7. **Mielőtt leveszed a sablont:** grafitpapírral vagy ceruzával vidd át a lapra a horizont vonalát és a hajó körvonalát.
+
+### B) Festés (1–2. nap)
+8. **Csiszolás:** csiszold át a lapot P180-assal, majd P240-essel.
+9. **Alapozás:** 2 réteg gesso vagy fehér akril alapozó, a rétegek között P320-as csiszolás.
+10. **Ég:** felülről lefelé világosodó kék színátmenet, fehér felhőkkel.
+11. **Tenger:** a horizont alatt sötétkék, ecsetvonásokkal, a habok a végén tiszta fehérrel.
+12. **Kontúrok:** a kontúrokat és apró részleteket **Posca** filccel húzd. Alkoholos filcet (Sharpie, Edding) ne használj, mert a lakk alatt szétfut.
+13. **Lakk:** **24 óra** száradás után jöhet az első, **vékony** lakkréteg (spray, vagy egy irányban húzott puha ecset), majd még 1–2 réteg PU matt lakk. Fürdőszoba miatt a hátoldalt és az éleket is lakkozd. A furatokba ne folyjon lakk; ha mégis, fúrd ki újra.
+
+### C) A nyomtatott részek festése (a falap száradása közben)
+14. **Hajó:** a hajótest barna, a korlát és a díszléc fehér. A kosfej fehér, a szarvak sárgák. A mandarinfák zöldek, a termések narancssárgák.
+15. **Vitorla:** a `sablon_vitorla_stencil.pdf` alapján rajzolod rá Posca filccel a szalmakalapos koponyát.
+16. **Térkép:** iránytű és piros szaggatott útvonal.
+17. **Lakk:** minden festett részre jön, a kampókra és a hüvelyekre nem.
+
+### D) Modulok összerakása az asztalon (az epoxi 5 perc alatt köt)
+18. **Hajótest:** a két felet 2 csappal és epoxival ragaszd össze. Ragaszd a 2 mandarinfát a tatfedélzetre.
+19. **Árboc-egység:**
+   - dugd az árbocot a hajótest furatába;
+   - húzd rá az árbocnyerget (M05) és az árboc-keresztet (M06);
+   - told át a vitorlarudat a kereszten, és ragaszd rá a kötél-X sapkát;
+   - ragaszd az árboc tetejére az árbockosarat, a zászlórudat és a zászlót.
+
+   **Mielőtt az epoxi megköt,** tedd a hajó-modult a falapra a hüvelyekre (lásd 22. lépés), hogy a nyereg és a kereszt a helyére üljön.
+20. **Kos:** a nyakra ragaszd a fejet, a fejre a két szarvat.
+21. **Polc, panelek:**
+   - a két polcfelet 3 csappal és epoxival illeszd össze;
+   - a vitorla-panelre ragaszd a rudat, a térképre a két tekercset.
+
+### E) Felszerelés a falapra (kb. 30 perc)
+22. **Hüvelyek:** nyomd bele mind a 40 hüvelyt a falap Ø5-ös fészkeibe. 2 mm-t kilógnak. Ha lazák, egy csepp pillanatragasztó elég.
+23. **Pálcák:** dugd be a 2 vitorlatartó pálcát a lila furatokba, egy csepp epoxival.
+24. **Felhelyezés:** tedd fel a modulokat a sablon címkéi szerint: **H01–H06** kampók, **M15/M16** panelek, **M01/M02 + M05/M06** hajó, **M11** kos, **M22/M23** polc. Mindegyik csak egyféleképpen ül rá a hüvelyekre.
+25. **Csavarozás:** fektesd a lapot óvatosan az elejére egy puha törölközőre, és hátulról hajtsd be a **20 csavart**, mindegyiket a piros furatokba.
+26. **Vitorla:** fordítsd vissza a lapot, és ragaszd a vitorlát a két pálcára és a vitorlarúdra.
+27. **Kötélzet (nem kötelező):** 2 zsinór az orrtól és a tattól az árbockosárig.
+28. **Polcra kerülnek:** gyűrűkúpok szilikon pöttyökkel, tálca, kincsesláda.
+
+### F) Felragasztás a csempére
+29. **Csempe:** zsírtalanítsd izopropil-alkohollal.
+30. **Szalag:** a hátoldalra kerüljön **8 db 10 cm-es VHB csík**, egyenletesen elosztva. A csíkok ne kerüljenek fuga és csavarfej fölé.
+31. **Nyomás:** nyomd a lapot 30 másodpercig erősen a falhoz, és **24 óráig ne akassz rá semmit**.
+
+---
 
 ## Őszintén
-
-- A **hosszú nyakláncok a fülbevaló-panelek előtt lógnak**. A kampók 30 mm-re állnak ki, így a lánc nem akad bele a fülbevalókba, de a panelek egy részét eltakarja. A rövidebb láncok mutatnak itt a legjobban.
-- A **polc teljes terhelése a csempére ragasztott falapra jut**. Ékszerekkel ez rendben van, de nehéz tárgyat (például parfümöt) ne tegyen rá.
-- **Fürdőszobában:** a zuhanytól legalább 1–1,5 m-re kerüljön, ne radiátor fölé, és minden fa- és PLA-felületet zárj le PU lakkal.
-- Nyomtatni és szeletelni még nem próbáltam, a CAD-ellenőrzésen ment át: nincs ütközés, és egyik alkatrész sem lóg ki a lapról.
+- A hosszú nyakláncok a fülbevaló-panelek előtt lógnak, és eltakarják egy részüket. A rövidebb láncok mutatnak itt a legjobban.
+- A polcon csak ékszer legyen, nehéz tárgy (például parfüm) ne.
+- Fürdőszobában a zuhanytól legalább 1–1,5 m-re legyen, ne radiátor fölött.
+- **Ellenőrizve:** a CAD-ben nincs nem szándékos ütközés, és egyik alkatrész sem lóg ki a lapról.
+- **Nincs még kipróbálva:** szeletelés és próbanyomtatás. A hüvelyek illeszkedését (Ø4,9 a Ø5-ös fészekben) érdemes először 1–2 darabbal kipróbálni.
 
 ## CAD
-
 ```
-python build_fa.py          # STL + STEP + parts.csv + screws.json (kb. 3 perc)
-python plates_fa.py         # 4 tálca 3MF
-python templates_fa.py      # falap-sablon + vitorla-stencil PDF
-python export_viewer_fa.py <mappa>   # GLB + meta a 3D látványtervhez
+python build_fa.py      # STL + STEP + parts.csv + screws.json
+python plates_fa.py     # 4 tálca (3MF)
+python templates_fa.py  # falap-sablon + vitorla-stencil
+python export_viewer_fa.py <mappa>
 ```
-A paraméterek a `params_fa.py`-ban vannak. A hajó a `../merry/merry.py` modellből készül, kicsinyítve.
