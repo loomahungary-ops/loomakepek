@@ -12,8 +12,8 @@ PLATES = {
     "6_PETG_teherviselok": ["M05", "M06", "M08", "M09"],
 }
 
-def load(pid):
-    if pid == "M04":
+def load(pid, STL=STL):
+    if pid == "M04" and not os.path.exists(f"{STL}/M04.stl"):
         m = trimesh.util.concatenate([trimesh.load(f"{STL}/M04{c}.stl") for c in "abcd"])
     else:
         m = trimesh.load(f"{STL}/{pid}.stl")
@@ -80,12 +80,18 @@ def _pack(meshes, key, order=None):
         m.apply_translation(sh)
     return out
 
-for name, ids in PLATES.items():
-    meshes = [load(i) for i in ids]
-    placed = pack(meshes)
-    sc = trimesh.Scene()
-    for k, (pid, m) in enumerate(zip(ids, placed)):
-        sc.add_geometry(m, node_name=f"{pid}_{k}", geom_name=f"{pid}_{k}")
-    sc.export(f"{OUT}/{name}.3mf")
-    b = np.vstack([m.bounds for m in placed])
-    print(f"{name:24s} {len(ids):2d} db  {b.min(0)[:2].round(0)} – {b.max(0).round(0)}")
+def main(PLATES=PLATES, STL=STL, OUT=OUT):
+  os.makedirs(OUT, exist_ok=True)
+  for name, ids in PLATES.items():
+      meshes = [load(i, STL) for i in ids]
+      placed = pack(meshes)
+      sc = trimesh.Scene()
+      for k, (pid, m) in enumerate(zip(ids, placed)):
+          sc.add_geometry(m, node_name=f"{pid}_{k}", geom_name=f"{pid}_{k}")
+      sc.export(f"{OUT}/{name}.3mf")
+      b = np.vstack([m.bounds for m in placed])
+      print(f"{name:24s} {len(ids):2d} db  {b.min(0)[:2].round(0)} – {b.max(0).round(0)}")
+
+
+if __name__ == "__main__":
+    main()

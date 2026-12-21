@@ -1,0 +1,37 @@
+id,nev,db,anyag,szin,nyomtatasi_meret_mm,terfogat_cm3,becsult_tomeg_g,megjegyzes
+M01,Hajótest – orr-fél,1,PLA Matte (festve),hull,104 x 69 x 27,126.8,86,"hátoldallal lefelé; 0,2 mm, 3 fal, 15% gyroid"
+M02,Hajótest – tat-fél,1,PLA Matte (festve),hull,114 x 95 x 27,182.1,124,mint fent; Ø3 illesztőcsappal + ragasztva az M01-hez
+M03,Árbockosár,1,PLA Matte (festve),wood,28 x 14 x 24,3.8,3,"0,12 mm"
+M04,Zászló (szalmakalapos koponya),1,PLA Matte (festve),black,28 x 18 x 4,0.6,0,"0,12 mm; feketére festve, koponya fehér, kalap sárga-piros"
+M05,Árboc-nyereg,1,PLA Matte (festve),wood_dark,18 x 13 x 13,2.1,1,
+M06,Árboc–rúd kereszt,1,PLA Matte (festve),wood_dark,23 x 20 x 20,6.5,4,4 fal
+M07,Kötél-X sapka,1,PLA Matte (festve),horn,18 x 13 x 8,1.2,1,
+M10,Nagyvitorla,1,PLA Matte (festve),sail,105 x 55 x 11,32.8,22,"hátoldallal lefelé, 0,12 mm; Jolly Roger stencillel"
+M11,Kos – nyak,1,PLA Matte (festve),white,21 x 21 x 26,9.3,6,
+M12,Kos – fej,1,PLA Matte (festve),white,46 x 32 x 25,14.0,10,"0,12 mm; fa-támasz a pofa alá"
+M13,Kos – bal szarv,1,PLA Matte (festve),horn,16 x 20 x 8,1.0,1,"0,12 mm"
+M14,Kos – jobb szarv,1,PLA Matte (festve),horn,16 x 20 x 8,1.0,1,"0,12 mm"
+M30,Főárboc,1,PLA Matte (festve),wood,10 x 105 x 9,8.0,5,"a hátoldalán 0,6 mm-es síkkal fekszik a lapon"
+M31,Vitorlarúd,1,PLA Matte (festve),wood,125 x 8 x 8,6.6,4,mint fent
+M32,Zászlórúd,1,PLA Matte (festve),wood_dark,2 x 25 x 2,0.1,0,100% kitöltés
+M33,Vitorlatartó pálca bal,1,PLA Matte (festve),wood,4 x 4 x 29,0.4,0,"állítva, 100% kitöltés"
+M34,Vitorlatartó pálca jobb,1,PLA Matte (festve),wood,4 x 4 x 29,0.4,0,"állítva, 100% kitöltés"
+M35,Mandarinfa 1,1,PLA Matte (festve),tree,21 x 27 x 17,3.5,2,hátoldallal lefelé; zöld + narancs festés
+M36,Mandarinfa 2,1,PLA Matte (festve),tree,21 x 27 x 17,3.5,2,mint fent
+M15,Fülbevaló-vitorla (bal),1,PLA Matte (festve),sail,74 x 100 x 15,24.5,17,előlappal lefelé texturált PEI-n
+M16,Fülbevaló-térkép (jobb),1,PLA Matte (festve),parchment,69 x 94 x 15,22.2,15,előlappal lefelé texturált PEI-n
+M17,Vitorlarúd (bal panel),1,PLA Matte (festve),wood,80 x 8 x 7,4.0,3,
+M18,Térkép-tekercs felső,1,PLA Matte (festve),parchment,70 x 10 x 9,5.4,4,
+M19,Térkép-tekercs alsó,1,PLA Matte (festve),parchment,70 x 10 x 9,5.4,4,
+M22,Polc bal fél,1,PLA Matte (festve),wood,205 x 60 x 60,147.8,101,"a falapra fekvő hátoldallal lefelé; 4 fal, 20%"
+M23,Polc jobb fél,1,PLA Matte (festve),wood,205 x 60 x 60,147.8,101,mint fent; 3 db Ø3×16 csap + ragasztó a két fél között
+M24,Gyűrűkúp,3,PLA Matte (festve),cream,26 x 26 x 46,6.8,5,alján Ø21 szilikon-pötty fészek
+M25,Tálca,1,PLA Matte (festve),cream,90 x 36 x 12,11.5,8,
+M26,Kincsesláda – test,1,PLA Matte (festve),wood,56 x 34 x 30,17.1,12,
+M27,Kincsesláda – fedél,1,PLA Matte (festve),wood,56 x 34 x 17,23.0,16,lapos oldalán
+H01,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
+H02,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
+H03,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
+H04,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
+H05,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
+H06,Nyakláncakasztó,1,PETG Matte fekete (festés nélkül),petg_black,31 x 26 x 10,3.6,2,"oldalán fekve; 4 fal, 40%"
