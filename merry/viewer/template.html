@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going Merry ékszertartó – 3D látványterv</title>
+<meta name="claude:search" content="Interaktív 3D látványterv egy falra szerelhető, kalózhajós ékszertartóhoz: többszínűre nyomtatott ég és tenger előtt barna fa hajótest, kos-orrfigura, domború vitorla, nyaklánc-rúd, fülbevaló-vitorlák és polc gyűrűkúpokkal. Forgatható, nézetek választhatók, az ékszerek ki-be kapcsolhatók, az alkatrészek neve egér alatt látszik.">
+<style>
+  :root { --ink:#2b2118; --paper:#f4ede3; --accent:#c2541b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#d9cfc4; color:var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position:fixed; inset:0; }
+  #panel { position:fixed; left:16px; top:16px; max-width:330px; background:rgba(244,237,227,.92); border-radius:12px; padding:14px 16px; box-shadow:0 6px 24px rgba(0,0,0,.15); }
+  #panel h1 { font-size:16px; margin:0 0 4px; }
+  #panel p { margin:0 0 10px; color:#5d4c3c; font-size:12.5px; }
+  .views { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  button { border:1px solid #bba68f; background:#fffaf3; color:var(--ink); border-radius:8px; padding:5px 9px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  label { font-size:12.5px; user-select:none; }
+  #tip { position:absolute; pointer-events:none; background:rgba(43,33,24,.88); color:#fff; padding:4px 8px; border-radius:6px; font-size:12px; opacity:0; transition:opacity .1s; white-space:nowrap; }
+  body.shot #panel { display:none; }
+  @media (max-width:600px){ #panel{ left:8px; right:8px; top:auto; bottom:8px; max-width:none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="tip"></div>
+<div id="panel">
+  <h1>Going Merry ékszertartó – 3D látványterv</h1>
+  <p>496 × 248 mm, a hátlap is nyomtatott (2 tálca), falra szerelhető. Forgatás: húzás · nagyítás: görgő · alkatrész neve: vidd fölé az egeret.</p>
+  <div class="views">
+    <button data-view="front">Szemből</button>
+    <button data-view="angle">Ferdén</button>
+    <button data-view="side">Oldalról</button>
+    <button data-view="lion">Kos</button>
+    <button data-view="sail">Vitorla</button>
+    <button data-view="shelf">Polc</button>
+    <button data-view="back">Hátulja</button>
+  </div>
+  <label><input type="checkbox" id="jewelry" checked> Ékszerek megjelenítése</label>
+</div>
+<script>window.SUNNY_META = /*META*/;</script>
+<script>window.SUNNY_GLB = "/*GLB*/";</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

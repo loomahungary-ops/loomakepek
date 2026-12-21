@@ -1,4 +1,14 @@
-# Thousand Sunny ékszertartó
+# One Piece ékszertartók
+
+Két változat:
+
+* **Going Merry** – 496 × 248 mm, a hátlap is nyomtatott (2 P1S tálca), AMS-színes előlap → [`merry/TERV_MERRY.md`](merry/TERV_MERRY.md)
+
+  ![Going Merry](merry/renders/angle.png)
+
+* **Thousand Sunny** – 550 × 450 mm, rétegelt lemez hátlappal (lent)
+
+## Thousand Sunny ékszertartó
 
 Egyedi, falra szerelhető One Piece-ékszertartó (55 × 45 cm): festett rétegelt hátlap,
 3D-nyomtatott félplasztika Thousand Sunny, nyaklánc-rúd, fülbevaló-vitorlák, gyűrűkúpok, kincsesláda.
