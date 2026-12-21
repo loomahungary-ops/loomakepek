@@ -167,6 +167,11 @@ def _board_half_solid(side):
     for (kx, ky) in KEYHOLES:
         if x0 <= kx < x1:
             back = back.union(box(kx - 10, ky - 14, kx + 10, ky + 14))
+    # ragasztópárnák (a peremen belül, a kontúrra vágva)
+    for (px, py) in TAPE_PADS:
+        if x0 <= px < x1:
+            h = TAPE_PAD / 2
+            back = back.union(box(px - h, py - h, px + h, py + h).intersection(half.buffer(-1)))
     # a csavarfejek körül szabad hely
     clear = unary_union([Point(x, y).buffer(4.6) for (x, y) in board_screw_points() if x0 - 5 < x < x1 + 5])
     back_body = geom_to_wp(back.difference(clear), -BOARD_DEPTH, -PLATE_T + 0.01)
@@ -197,6 +202,11 @@ def board_half(side):
         if half.buffer(1).contains(Point(x, y)):
             cut_holes.append((x, y))
     sail_holes = [p for p in SAIL_POSTS if half.contains(Point(*p))]
+    solo = body
+    for (x, y) in cut_holes:
+        solo = solo.cut(cyl_z(x, y, SCREW_HOLE_D / 2, -BOARD_DEPTH - 1, 1))
+    for (x, y) in sail_holes:
+        solo = solo.cut(cyl_z(x, y, SAIL_POST_D / 2 + 0.1, -BOARD_DEPTH - 1, 1))
     inl = {}
     for k, g in regions.items():
         gg = g.intersection(half)
@@ -213,6 +223,7 @@ def board_half(side):
             out[k] = out[k].cut(cyl_z(x, y, SCREW_HOLE_D / 2, -BOARD_DEPTH - 1, 1))
         for (x, y) in sail_holes:
             out[k] = out[k].cut(cyl_z(x, y, SAIL_POST_D / 2 + 0.1, -BOARD_DEPTH - 1, 1))
+    out["solo"] = solo     # egyszínű változat: egy test, inlay-mélyedések nélkül
     return out
 
 

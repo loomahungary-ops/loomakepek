@@ -119,6 +119,12 @@ def main():
         flip = main_s.rotate((0, 0, 0), (0, 1, 0), 180)
         bb = flip.BoundingBox()
         tr = cq.Vector(-bb.xmin - bb.xlen / 2, -bb.ymin - bb.ylen / 2, -bb.zmin)
+        solo = solid_of(parts.pop("solo"))
+        pid = f"B{side}_egyszinu"
+        pr = solo.rotate((0, 0, 0), (0, 1, 0), 180).translate(tr)
+        cq.exporters.export(cq.Workplane().add(pr), f"{OUT}/stl/{pid}.stl", tolerance=0.05, angularTolerance=0.2)
+        add_row(pid, f"Hátlap {'bal' if side == 'L' else 'jobb'} fél – EGYSZÍNŰ (festéshez)", 1, "PLA Matte", "sea", solo, pr,
+                "ELŐLAPPAL LEFELÉ; hátoldalon 5 ragasztópárna – vasalás (ironing) be a sík hátlapért")
         for k, w in parts.items():
             s = solid_of(w)
             pid = f"B{side}_{k}"

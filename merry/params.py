@@ -21,6 +21,11 @@ RIM_W = 3.0
 INLAY_T = 0.6            # AMS-színes előlap-rétegek vastagsága (3 réteg)
 HORIZON_Y = 78.0
 KEYHOLES = [(124.0, 196.0), (372.0, 196.0)]
+# ragasztópárnák a hátoldalon (kétoldalú ragasztóhoz csempére): tömör, sík
+# felületek a hátsó síkban (Z = -BOARD_DEPTH); fél tábla, a jobb fél tükrözve
+TAPE_PAD = 44.0
+TAPE_PADS_L = [(62.0, 190.0), (186.0, 190.0), (124.0, 124.0), (62.0, 62.0), (186.0, 62.0)]
+TAPE_PADS = TAPE_PADS_L + [(496.0 - x, y) for (x, y) in TAPE_PADS_L]
 
 # ------------------------------------------------------------ szerelvények
 SCREW_D = 3.0

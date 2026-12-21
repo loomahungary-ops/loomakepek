@@ -29,11 +29,13 @@ M24,Gyűrűkúp,3,PLA,cream,26 x 26 x 46,6.8,4,alján Ø21 filc-fészek
 M25,Tálca,1,PLA,wood,46 x 36 x 12,6.4,4,belül velúr
 M26,Kincsesláda – test,1,PLA,wood,50 x 32 x 28,14.4,9,
 M27,Kincsesláda – fedél,1,PLA,wood,50 x 32 x 16,18.2,11,lapos oldalán
-BL_main,Hátlap bal fél – alaptest (tengerkék),1,PLA (sötétkék),sea,248 x 248 x 12,285.7,177,ELŐLAPPAL LEFELÉ texturált PEI-n; a 4 STL egy objektum részeként
+BL_egyszinu,Hátlap bal fél – EGYSZÍNŰ (festéshez),1,PLA Matte,sea,248 x 248 x 12,388.3,241,ELŐLAPPAL LEFELÉ; hátoldalon 5 ragasztópárna – vasalás (ironing) be a sík hátlapért
+BL_main,Hátlap bal fél – alaptest (tengerkék),1,PLA (sötétkék),sea,248 x 248 x 12,362.5,225,ELŐLAPPAL LEFELÉ texturált PEI-n; a 4 STL egy objektum részeként
 BL_sky,Hátlap bal fél – ég (AMS),1,PLA (AMS),sky,248 x 169 x 1,23.8,15,
 BL_white,Hátlap bal fél – felhők/hab (AMS),1,PLA (AMS),white,168 x 136 x 1,1.0,1,
 BL_light,Hátlap bal fél – világoskék csíkok (AMS),1,PLA (AMS),light,248 x 27 x 1,1.0,1,
-BR_main,Hátlap jobb fél – alaptest (tengerkék),1,PLA (sötétkék),sea,248 x 248 x 12,285.7,177,ELŐLAPPAL LEFELÉ texturált PEI-n; a 4 STL egy objektum részeként
+BR_egyszinu,Hátlap jobb fél – EGYSZÍNŰ (festéshez),1,PLA Matte,sea,248 x 248 x 12,388.3,241,ELŐLAPPAL LEFELÉ; hátoldalon 5 ragasztópárna – vasalás (ironing) be a sík hátlapért
+BR_main,Hátlap jobb fél – alaptest (tengerkék),1,PLA (sötétkék),sea,248 x 248 x 12,362.6,225,ELŐLAPPAL LEFELÉ texturált PEI-n; a 4 STL egy objektum részeként
 BR_sky,Hátlap jobb fél – ég (AMS),1,PLA (AMS),sky,248 x 169 x 1,23.8,15,
 BR_white,Hátlap jobb fél – felhők/hab (AMS),1,PLA (AMS),white,144 x 147 x 1,0.9,1,
 BR_light,Hátlap jobb fél – világoskék csíkok (AMS),1,PLA (AMS),light,248 x 27 x 1,1.0,1,
