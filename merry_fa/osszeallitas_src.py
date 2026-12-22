@@ -31,8 +31,8 @@ STEPS = [
      "⑤ Az árboc tetejére jön az <b>árbockosár (M03)</b>, bele a <b>zászlórúd (M32)</b> és a <b>zászló (M04)</b>.",
      ["M01, M02 hajótest", "M30 árboc, M31 rúd", "M05, M06, M07", "M03, M32, M04", "M35, M36 fák"]),
     ("05", "A hajó fel a lapra",
-     "<b>Még mielőtt az epoxi az árbocon megkötne</b>, tedd fel a hajót a hüvelyekre (2 a hajótest alján, "
-     "1 az orrnál). Így a nyereg és a kereszt pontosan a lapra simul. Közben dugd be a két "
+     "<b>Még mielőtt az epoxi az árbocon megkötne</b>, tedd fel a hajót a 4 hüvelyre (mindkét hajótestfélen 2-2), "
+     "így a nyereg és a kereszt pontosan a lapra simul. Közben dugd be a két "
      "<b>vitorlatartó pálcát (M33, M34)</b> a lila furatokba, egy csepp epoxival.",
      ["kész hajó modul", "M33, M34 pálca"]),
     ("06", "Nagyvitorla",
