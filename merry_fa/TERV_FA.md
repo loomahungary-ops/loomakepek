@@ -59,6 +59,8 @@ Az 1. tálcán az apró részek (kosfej, szarvak, vitorla, zászló, árbockosá
 
 ## Összeszerelés lépésről lépésre
 
+Képes, 11 lépéses változat: [Osszeallitasi_utmutato.pdf](Osszeallitasi_utmutato.pdf) (a képek a `renders/osszeallitas/` mappában vannak; újragenerálás: `python3 osszeallitas_src.py`).
+
 ### A) A falap előkészítése (1. nap)
 1. **Sablon:** nyomtasd ki a `sablon_falap_1to1.pdf` 6 lapját **tényleges méretben (100%)**. Mérd le a 100 mm-es vonalzót, aztán ragaszd össze a lapokat az átfedéseknél.
 2. **Rögzítés:** tedd a sablont a falapra, a fekete kontúr a lap széléhez essen, és ragaszd le festőszalaggal.

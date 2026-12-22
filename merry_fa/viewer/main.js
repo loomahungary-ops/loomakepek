@@ -356,12 +356,13 @@ function addRigging() {
     const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
     const mid = va.clone().lerp(vb, 0.5).add(new THREE.Vector3(0, -3, 0));
     const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(va, mid, vb), 40, 0.45 / SH.s, 6), m);
-    t.castShadow = true; shipGroup.add(t);
+    t.castShadow = true; shipGroup.add(t); RIGGING.push(t);
   }
 }
 const shipGroup = new THREE.Group();
 shipGroup.scale.setScalar(SH.s); shipGroup.position.set(SH.tx, SH.ty, 0);
 scene.add(shipGroup);
+const RIGGING = [];
 addRigging();
 addNecklaces();
 addEarrings(META.jib_holes, 7);
@@ -372,6 +373,54 @@ scene.add(jewelry);
 
 // -------------------------------------------------------------- modell
 const pickables = [];
+const DECALS = {};
+// ---------------------------------------------- összeszerelési lépések (útmutatóhoz)
+const mounts = new THREE.Group(), screwsG = new THREE.Group();
+scene.add(mounts, screwsG);
+function buildMounts() {
+  const sm = new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.6 });
+  const mm = new THREE.MeshStandardMaterial({ color: '#cfd3d8', metalness: 1, roughness: 0.3 });
+  const hm = new THREE.MeshStandardMaterial({ color: '#ff3b30', emissive: '#ff3b30', emissiveIntensity: 0.6 });
+  for (const [pid, pts] of Object.entries(META.points || {})) for (const [x, y, scr] of pts) {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(2.95, 2.95, 2.0, 24).rotateX(Math.PI / 2), sm);
+    c.position.set(x, y, 1.0); c.userData.pid = pid; mounts.add(c);
+    if (scr) {
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 1.5, 1.6, 24).rotateX(-Math.PI / 2), mm);
+      h.position.set(x, y, -BT - 0.6); h.userData.pid = pid; screwsG.add(h);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(5, 0.7, 8, 32), hm);
+      ring.position.set(x, y, -BT - 1.2); ring.userData.pid = pid; screwsG.add(ring);
+    }
+  }
+  for (const [x, y] of META.posts || []) {
+    const c = new THREE.Mesh(new THREE.CircleGeometry(2.0, 20), new THREE.MeshBasicMaterial({ color: '#7a3cc4' }));
+    c.position.set(x, y, 0.6); mounts.add(c);
+  }
+}
+const hiMat = new Map();
+window.stage = (o) => {
+  const show = new Set(o.show || []), hi = new Set(o.hi || []), ex = o.explode || {};
+  for (const m of pickables) {
+    const base = m.userData.pid.split('_')[0];
+    m.visible = show.has(base) || show.has(m.userData.pid);
+    const off = ex[base] || [0, 0, 0];
+    m.position.set(...off);
+    m.material.emissive = new THREE.Color(hi.has(base) ? '#ff7a00' : '#000000');
+    m.material.emissiveIntensity = hi.has(base) ? 0.35 : 0;
+  }
+  for (const k of Object.keys(DECALS)) {
+    DECALS[k].visible = show.has(k);
+    const off = ex[k] || [0, 0, 0];
+    if (!DECALS[k].userData.p0) DECALS[k].userData.p0 = DECALS[k].position.clone();
+    const sc = k === 'M16' ? 1 : SH.s;
+    DECALS[k].position.copy(DECALS[k].userData.p0).add(new THREE.Vector3(off[0] / sc, off[1] / sc, off[2] / sc));
+  }
+  for (const r of RIGGING) r.visible = !!o.rigging;
+  mounts.visible = o.sleeves !== false;
+  for (const c of mounts.children) c.visible = o.sleeves !== false && (!c.userData.pid || !show.has(c.userData.pid) || o.sleevesAll);
+  screwsG.visible = !!o.screws;
+  jewelry.visible = !!o.jewelry;
+  if (o.cam) { camera.position.set(...o.cam.pos); controls.target.set(...o.cam.target); controls.update(); }
+};
 const bin = Uint8Array.from(atob(GLB_B64), (c) => c.charCodeAt(0)).buffer;
 new GLTFLoader().parse(bin, '', (gltf) => {
   gltf.scene.updateMatrixWorld(true);
@@ -399,9 +448,10 @@ new GLTFLoader().parse(bin, '', (gltf) => {
     scene.add(m);
     pickables.push(m);
   }
-  shipGroup.add(sailDecal());
-  { const fd = flagDecal(); shipGroup.add(fd); }
-  scene.add(mapDecal());
+  DECALS.M10 = sailDecal(); shipGroup.add(DECALS.M10);
+  DECALS.M04 = flagDecal(); shipGroup.add(DECALS.M04);
+  DECALS.M16 = mapDecal(); scene.add(DECALS.M16);
+  buildMounts();
   setView(window.location.hash.slice(1) || 'front');
   document.body.dataset.ready = '1';
 });
